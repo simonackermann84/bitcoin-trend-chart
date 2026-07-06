@@ -282,7 +282,7 @@ for i in range(0,lnr_dr):
 #Plot weekly MACD/price
 print('Plot: Bitcoinity_macd_weekly.png')
 fs=6
-lw=0.75
+lw=0.5
 xmin=math.floor(min(date_abs_year))
 #xmax=math.ceil(max(date_abs_year))
 xmax=2030
@@ -509,7 +509,7 @@ str_fib_lv_14_f='{:.3f}'.format(4.236)
 #Plot Fibonacci
 print('Plot: Bitcoinity_Fibonacci.png')
 fs=5
-lw=0.75
+lw=0.5
 xmin=math.floor(start_time)
 xmax=math.ceil(end_time)
 #xmax=math.ceil(max(date_abs_year))
