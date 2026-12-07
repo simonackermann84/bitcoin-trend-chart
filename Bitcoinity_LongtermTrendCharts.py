@@ -449,7 +449,7 @@ filename='site/Bitcoin_price_after_halvings.png'
 plt.savefig(filename,dpi=1000)
 #-----------------------------------------------------------------------------------------------------------
 #Plot actual price over 4 year time ranges
-print('Plot: Bitcoin_LongtermTrendChart_4YearRanges.png')
+print('Plot: Bitcoin_4YearRanges.png')
 fs=6
 lw=0.5
 xmin=0
@@ -498,7 +498,7 @@ plt.text(1.4,35000,'2023',**myfont)
 plt.text(2.4,78000,'2024',**myfont)
 plt.text(3.4,130000,'2025',**myfont)
 plt.text(0.4,85000,'2026',**myfont)
-filename='site/Bitcoin_LongtermTrendChart_4YearRanges.png'
+filename='site/Bitcoin_4YearRanges.png'
 plt.savefig(filename,dpi=1000)
 #-----------------------------------------------------------------------------------------------------------
 #Fibonacci analysis
