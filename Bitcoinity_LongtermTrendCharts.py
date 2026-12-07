@@ -39,6 +39,10 @@ ndays_y=[0 for i in range(0,lnr)]
 date_abs=[0 for i in range(0,lnr)]
 date_abs_year=[0 for i in range(0,lnr)]
 date_abs_year2=[0 for i in range(0,lnr)]
+date_abs_year_2014=[0 for i in range(0,lnr)]
+date_abs_year_2018=[0 for i in range(0,lnr)]
+date_abs_year_2022=[0 for i in range(0,lnr)]
+date_abs_year_2026=[0 for i in range(0,lnr)]
 #print('Date, ndays, price')
 for j in range(0,lnr):
     str1=data[j+snr].split('.')
@@ -67,6 +71,10 @@ for j in range(0,lnr):
     year_fraction=dt1/dt2
     date_abs_year[j]=year[j]+year_fraction
     date_abs_year2[j]=year[j]+year_fraction-2011
+    date_abs_year_2014[j]=year[j]+year_fraction-2014
+    date_abs_year_2018[j]=year[j]+year_fraction-2018
+    date_abs_year_2022[j]=year[j]+year_fraction-2022
+    date_abs_year_2026[j]=year[j]+year_fraction-2026
 #-----------------------------------------------------------------------------------------------------------
 #Least-squares fit of a non-linear logarithmic regression model onto the price data
 def func1(x,L,A,k):
@@ -381,8 +389,8 @@ price_norm_hx3=price[jx3]/price[j3]
 nweeks_x4=(ndays[jx4]-ndays[j4])/7.0
 price_norm_hx4=price[jx4]/price[j4]
 #-----------------------------------------------------------------------------------------------------------
-#Plot gains of halving cycles
-print('Plot: Bitcoinity_halving_cycles.png')
+#Plot relative price development after halvings
+print('Plot: Bitcoinity_price_after_halvings.png')
 fs=6
 lw=0.5
 xmin=0
@@ -411,7 +419,7 @@ label_format='{:,.0f}'
 ticks_loc=ax.get_yticks().tolist()
 ax.yaxis.set_major_locator(mticker.FixedLocator(ticks_loc))
 ax.set_yticklabels([label_format.format(x) for x in ticks_loc],**myfont)
-plt.xlabel('Weeks since halving: ~4 years between halvings',**myfont)
+plt.xlabel('Weeks since halving (~4 years between halvings)',**myfont)
 plt.ylabel('Actual price / halving price [-]',**myfont)
 line1,=plt.semilogy(nweeks1,price_norm_h1,'k-',linewidth=0.5,solid_capstyle='round')
 line2,=plt.semilogy(nweeks2,price_norm_h2,'b-',linewidth=0.5,solid_capstyle='round')
@@ -437,7 +445,60 @@ leg=plt.legend([line1,line2,line3,line4,line5],
 leg.get_frame().set_linewidth(0.5)
 leg.get_frame().set_alpha(1.0)
 os.makedirs("site", exist_ok=True)
-filename='site/Bitcoinity_halving_cycles.png'
+filename='site/Bitcoinity_price_after_halvings.png'
+plt.savefig(filename,dpi=1000)
+#-----------------------------------------------------------------------------------------------------------
+#Plot actual price over 4 year time ranges
+print('Plot: Bitcoinity_LongtermTrendChart_4yearRanges.png')
+fs=6
+lw=0.5
+xmin=0
+xmax=4
+xstep=1
+ymin=100
+ymax=300000
+plt.rcParams['axes.linewidth']=lw
+fig=plt.figure(figsize=(10/2.54,7/2.54),facecolor='white')
+ax=plt.subplot()
+ax.tick_params(width=lw)
+plt.grid(True,which='minor',color=[0.7,0.7,0.7],linestyle='-',linewidth=0.25)
+plt.grid(True,which='major',color=[0.5,0.5,0.5],linestyle='-',linewidth=0.5)
+ax.set_axisbelow(True)      #Draw grid lines behind data
+plt.subplots_adjust(left=0.13,right=0.96,top=0.96,bottom=0.05)
+myfont={'fontname':'DejaVu Sans','style':'normal','fontweight':'ultralight','size':fs}
+ax.set_xlim([xmin,xmax])
+ax.set_ylim([ymin,ymax])
+plt.gca().set_xticks([])
+plt.xticks([])
+ax.set_xticks([])
+label_format='{:,.0f}'
+ticks_loc=ax.get_yticks().tolist()
+ax.yaxis.set_major_locator(mticker.FixedLocator(ticks_loc))
+ax.set_yticklabels([label_format.format(x) for x in ticks_loc],**myfont)
+plt.ylabel('USD/BTC',**myfont)
+line1,=plt.semilogy(date_abs_year_2014,price,'k-',linewidth=0.3,label='2014-2017',solid_capstyle='round')
+line2,=plt.semilogy(date_abs_year_2018,price,'k-',linewidth=0.3,label='2018-2021',solid_capstyle='round')
+line3,=plt.semilogy(date_abs_year_2022,price,'k-',linewidth=0.3,label='2022-2025',solid_capstyle='round')
+line4,=plt.semilogy(date_abs_year_2026,price,'k-',linewidth=0.3,label='2026-2029',solid_capstyle='round')
+line5,=plt.fill([0,1,1,0],[ymin,ymin,ymax,ymax],color='red',linewidth=0.0,label='Bear',alpha=0.1)
+line6,=plt.fill([1,2,2,1],[ymin,ymin,ymax,ymax],color='yellow',linewidth=0.0,label='Pre-Bull',alpha=0.1)
+line7,=plt.fill([2,3,3,2],[ymin,ymin,ymax,ymax],color='green',linewidth=0.0,label='1st Bull',alpha=0.1)
+line8,=plt.fill([3,4,4,3],[ymin,ymin,ymax,ymax],color='blue',linewidth=0.0,label='2nd Bull',alpha=0.1)
+myfont={'fontname':'DejaVu Sans','style':'normal','fontweight':'ultralight','size':fs-2}
+plt.text(0.4,700,'2014',**myfont)
+plt.text(1.4,330,'2015',**myfont)
+plt.text(2.4,800,'2016',**myfont)
+plt.text(3.4,4000,'2017',**myfont)
+plt.text(0.4,8500,'2018',**myfont)
+plt.text(1.4,14000,'2019',**myfont)
+plt.text(2.4,12000,'2020',**myfont)
+plt.text(3.4,55000,'2021',**myfont)
+plt.text(0.4,34000,'2022',**myfont)
+plt.text(1.4,35000,'2023',**myfont)
+plt.text(2.4,78000,'2024',**myfont)
+plt.text(3.4,130000,'2025',**myfont)
+plt.text(0.4,85000,'2026',**myfont)
+filename='site/Bitcoinity_LongtermTrendChart_4yearRanges.png'
 plt.savefig(filename,dpi=1000)
 #-----------------------------------------------------------------------------------------------------------
 #Fibonacci analysis
@@ -533,7 +594,7 @@ ax.set_yticks(major_yticks)
 ax.set_yticklabels(major_yticks,**myfont)
 ax.yaxis.set_major_formatter(FormatStrFormatter('%.0f'))
 plt.xlabel('Year',**myfont)
-plt.ylabel('Price [USD]',**myfont)
+plt.ylabel('USD/BTC',**myfont)
 for i in range(j_start,lnr,1):
     if price[i]>=price[i-1]:
         line1,=plt.plot([date_abs_year[i-1],date_abs_year[i]],[price[i-1],price[i]],'g-',linewidth=0.5,label='Price',solid_capstyle='round')
@@ -555,7 +616,7 @@ line14,=plt.plot([date_abs_year[j_max],end_time],[fib_lv_11,fib_lv_11],'-',color
 line15,=plt.plot([date_abs_year[j_max],end_time],[fib_lv_12,fib_lv_12],'-',color='gray',linewidth=0.5,label='fib13')
 line16,=plt.plot([date_abs_year[j_max],end_time],[fib_lv_13,fib_lv_13],'-',color='gray',linewidth=0.5,label='fib14')
 line17,=plt.plot([date_abs_year[j_max],end_time],[fib_lv_14,fib_lv_14],'-',color='gray',linewidth=0.5,label='fib15')
-#plt.title('Fibonacci resistance levels according to last bull market',**myfont)
+#plt.title('Bitcoin Fibonacci resistance levels according to last bull market',**myfont)
 fs=4
 myfont={'fontname':'DejaVu Sans','style':'normal','fontweight':'ultralight','size':fs}
 os_x=-1
