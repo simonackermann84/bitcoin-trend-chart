@@ -159,7 +159,7 @@ for i in range(0,lnr):
     price_fit_mid7[i]=10**((np.log10(price_fit_low[i])+0.875*(np.log10(price_fit_up[i])-np.log10(price_fit_low[i]))))
 #-----------------------------------------------------------------------------------------------------------
 #Plot price and bands
-print('Plot: Bitcoinity_LongtermTrendChart_log10.png')
+print('Plot: Bitcoin_LongtermTrendChart_log10.png')
 fs=6
 lw=0.5
 xmin=math.floor(min(date_abs_year))
@@ -225,7 +225,7 @@ ax.text(date_abs_year[lnr-1]+0.02,price_fit_mid7[lnr-1]*0.9,price_fit_mid7_end,c
 ax.text(date_abs_year[lnr-1]+0.02,price_fit_up[lnr-1]*0.9,price_fit_up_end+' (daily growth:'+price_grow_fit_up_end+'%)',color='red',fontname='DejaVu Sans',style='normal',weight='ultralight',size=1.5)
 ax.text(date_abs_year[0]+0.02,ymax*0.6,'Last plot update: '+str(datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")),color='black',fontname='DejaVu Sans',style='normal',weight='ultralight',size=3)
 os.makedirs("site", exist_ok=True)
-filename='site/Bitcoinity_LongtermTrendChart_log10.png'
+filename='site/Bitcoin_LongtermTrendChart_log10.png'
 plt.savefig(filename,dpi=1000)
 #-----------------------------------------------------------------------------------------------------------
 #Weekly MACD
@@ -288,7 +288,7 @@ for i in range(0,lnr_dr):
     macd_histo_dr[i]=macd_dr[i]-macd_ema_dr[i]
 #-----------------------------------------------------------------------------------------------------------
 #Plot weekly MACD/price
-print('Plot: Bitcoinity_macd_weekly.png')
+print('Plot: Bitcoin_macd_weekly.png')
 fs=6
 lw=0.5
 xmin=math.floor(min(date_abs_year))
@@ -318,7 +318,7 @@ ax.set_yticklabels(major_yticks,**myfont)
 ax.xaxis.set_major_formatter(FormatStrFormatter('%.0f'))
 ax.yaxis.set_major_formatter(FormatStrFormatter('%.2f'))
 plt.xlabel('Year',**myfont)
-plt.ylabel('Weekly MACD/Price (12,26,close,9)',**myfont)
+plt.ylabel('Weekly MACD/price (12,26,close,9)',**myfont)
 for i in range(0,lnr_dr,1):
     line1,=plt.plot([year_dr[i],year_dr[i]],[0,p_perc_change_dr[i]],'-',color='xkcd:sky blue',linewidth=0.75,label='Price change [-]')
 for i in range(0,lnr_dr,1):
@@ -330,7 +330,7 @@ leg=plt.legend(handles=[line1,line2,line3,line4,line5],fontsize=4,loc='lower rig
 leg.get_frame().set_linewidth(0.5)
 leg.get_frame().set_alpha(1.0)
 os.makedirs("site", exist_ok=True)
-filename='site/Bitcoinity_macd_weekly.png'
+filename='site/Bitcoin_macd_weekly.png'
 plt.savefig(filename,dpi=1000)
 #-----------------------------------------------------------------------------------------------------------
 #Gains of halving cycles
@@ -390,7 +390,7 @@ nweeks_x4=(ndays[jx4]-ndays[j4])/7.0
 price_norm_hx4=price[jx4]/price[j4]
 #-----------------------------------------------------------------------------------------------------------
 #Plot relative price development after halvings
-print('Plot: Bitcoinity_price_after_halvings.png')
+print('Plot: Bitcoin_price_after_halvings.png')
 fs=6
 lw=0.5
 xmin=0
@@ -445,11 +445,11 @@ leg=plt.legend([line1,line2,line3,line4,line5],
 leg.get_frame().set_linewidth(0.5)
 leg.get_frame().set_alpha(1.0)
 os.makedirs("site", exist_ok=True)
-filename='site/Bitcoinity_price_after_halvings.png'
+filename='site/Bitcoin_price_after_halvings.png'
 plt.savefig(filename,dpi=1000)
 #-----------------------------------------------------------------------------------------------------------
 #Plot actual price over 4 year time ranges
-print('Plot: Bitcoinity_LongtermTrendChart_4yearRanges.png')
+print('Plot: Bitcoin_LongtermTrendChart_4YearRanges.png')
 fs=6
 lw=0.5
 xmin=0
@@ -498,7 +498,7 @@ plt.text(1.4,35000,'2023',**myfont)
 plt.text(2.4,78000,'2024',**myfont)
 plt.text(3.4,130000,'2025',**myfont)
 plt.text(0.4,85000,'2026',**myfont)
-filename='site/Bitcoinity_LongtermTrendChart_4yearRanges.png'
+filename='site/Bitcoin_LongtermTrendChart_4YearRanges.png'
 plt.savefig(filename,dpi=1000)
 #-----------------------------------------------------------------------------------------------------------
 #Fibonacci analysis
@@ -569,7 +569,7 @@ str_fib_lv_13_f='{:.3f}'.format(3.618)
 str_fib_lv_14_f='{:.3f}'.format(4.236)
 #-----------------------------------------------------------------------------------------------------------
 #Plot Fibonacci
-print('Plot: Bitcoinity_Fibonacci.png')
+print('Plot: Bitcoin_Fibonacci.png')
 fs=5
 lw=0.5
 xmin=math.floor(start_time)
@@ -638,6 +638,6 @@ ax.text(end_time+os_x,fib_lv_12+os_y,str_fib_lv_12+' ('+str_fib_lv_12_f+')',colo
 ax.text(end_time+os_x,fib_lv_13+os_y,str_fib_lv_13+' ('+str_fib_lv_13_f+')',color='gray',**myfont)
 ax.text(end_time+os_x,fib_lv_14+os_y,str_fib_lv_14+' ('+str_fib_lv_14_f+')',color='gray',**myfont)
 os.makedirs("site", exist_ok=True)
-filename='site/Bitcoinity_Fibonacci_Bear2026.png'
+filename='site/Bitcoin_Fibonacci_Bear2026.png'
 plt.savefig(filename,dpi=1000)
 #-----------------------------------------------------------------------------------------------------------
