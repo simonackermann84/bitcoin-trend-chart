@@ -5,9 +5,9 @@ This project provides an automated, data-driven analysis of Bitcoin's historical
 The objective is to put short-term price movements into a long-term perspective and to investigate recurring patterns in Bitcoin's historical price development.
 
 ## Charts
-### Bitcoin Long-Term Trend
+### Bitcoin long-term trend
 The historical Bitcoin price is displayed on a logarithmic scale together with mathematical trend models fitted to historical price data. This allows the long-term price development and deviations from the underlying trends to be visualized.
-### Bitcoin Relative Price Development After Halvings
+### Bitcoin relative price development after halvings
 The price development following each Bitcoin halving is compared by normalizing the Bitcoin price to its respective value at the time of the halving.
 The horizontal axis represents the number of weeks since the halving, while the vertical axis represents the relative price development on a logarithmic scale. This enables a direct comparison of the magnitude and timing of price movements across different halving cycles.
 
