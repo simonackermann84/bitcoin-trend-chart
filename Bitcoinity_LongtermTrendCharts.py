@@ -448,7 +448,7 @@ os.makedirs("site", exist_ok=True)
 filename='site/Bitcoin_price_after_halvings.png'
 plt.savefig(filename,dpi=1000)
 #-----------------------------------------------------------------------------------------------------------
-#Plot actual price over 4 year time ranges
+#Plot actual price over 4-year time ranges
 print('Plot: Bitcoin_4YearRanges.png')
 fs=6
 lw=0.5
