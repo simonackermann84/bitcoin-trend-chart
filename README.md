@@ -10,7 +10,7 @@ The historical Bitcoin price is displayed on a logarithmic scale together with m
 ### Bitcoin weekly MACD/price and model deviation
 ### Bitcoin relative price development after halvings
 The price development following each Bitcoin halving is compared by normalizing the Bitcoin price to its respective value at the time of the halving.
-The horizontal axis represents the number of weeks since the halving, while the vertical axis represents the relative price development on a logarithmic scale. This enables a direct comparison of the magnitude and timing of price movements across different halving cycles.
+The horizontal axis represents the number of weeks since the halving, while the vertical axis represents the relative price development on a logarithmic scale. This enables a direct comparison of the magnitude and timing of price movements after different halving events.
 ### Bitcoin price over 4-year time ranges
 ### Bitcoin Fibonacci resistance levels according to last bull market
 
