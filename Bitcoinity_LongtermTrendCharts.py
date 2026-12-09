@@ -333,7 +333,7 @@ os.makedirs("site", exist_ok=True)
 filename='site/Bitcoin_macd_weekly.png'
 plt.savefig(filename,dpi=1000)
 #-----------------------------------------------------------------------------------------------------------
-#Gains of halving cycles
+#Relative price development after halvings
 date_halving1=datetime(2012,11,28,0,0,0)
 date_halving2=datetime(2016,7,9,0,0,0)
 date_halving3=datetime(2020,5,11,0,0,0)
@@ -396,7 +396,7 @@ lw=0.5
 xmin=0
 xmax=52*4
 xstep=13
-ymin=0.4
+ymin=0.5
 ymax=100
 plt.rcParams['axes.linewidth']=lw
 fig=plt.figure(figsize=(10/2.54,7/2.54),facecolor='white')
